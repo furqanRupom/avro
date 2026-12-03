@@ -30,25 +30,58 @@ export class RegisterPage {
   protected readonly registerForm = form(
     this.model,
     (schema) => {
-      required(schema.email, { message: "Email is required" });
-      email(schema.email, { message: "Enter a valid email" });
-        required(schema.password, { message: "Password is required" });
-      minLength(schema.password, 8, { message: "Minimum 8 characters" });
-      required(schema.confirmPassword, { message: "Please confirm your password" });
+      // Name
+      required(schema.name, { message: 'Name is required' });
+      minLength(schema.name, 2, { message: 'Name must be at least 2 characters' });
+
+      // Email
+      required(schema.email, { message: 'Email is required' });
+      email(schema.email, { message: 'Enter a valid email address' });
+
+      // Password
+      required(schema.password, { message: 'Password is required' });
+      minLength(schema.password, 8, { message: 'Password must be at least 8 characters' });
+
+      // Confirm Password
+      required(schema.confirmPassword, {
+        message: 'Please confirm your password',
+      });
+
       validateTree(schema, (ctx) => {
-        const { password, confirmPassword } = ctx.value()
+        const { password, confirmPassword } = ctx.value();
+
         if (password && confirmPassword && password !== confirmPassword) {
           return {
-            kind: "PasswordMissmatch",
-            message: "Password do not match!",
-            fieldTree:ctx.fieldTreeOf(schema.confirmPassword)
-            }
+            kind: 'PasswordMismatch',
+            message: 'Passwords do not match',
+            fieldTree: ctx.fieldTreeOf(schema.confirmPassword),
+          };
         }
-        return null
-      })
 
+        return null;
+      });
 
+      // Phone
+      required(schema.phone, { message: 'Phone number is required' });
+      minLength(schema.phone, 10, {
+        message: 'Phone number must be at least 10 digits',
+      });
+
+      // Address
+      required(schema.address.division, {
+        message: 'Division is required',
+      });
+
+      required(schema.address.district, {
+        message: 'District is required',
+      });
+
+      required(schema.address.area, {
+        message: 'Area is required',
+      });
+
+      required(schema.address.postalCode, {
+        message: 'Postal code is required',
+      });
     }
-
-  )
-}
+  );}
