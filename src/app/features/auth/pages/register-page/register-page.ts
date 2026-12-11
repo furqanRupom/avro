@@ -1,10 +1,17 @@
 import { Component, inject, signal } from '@angular/core';
 import { Auth } from '../../../../core/services/auth';
-import { Router } from '@angular/router';
-import { email, form, minLength, required, validateTree } from '@angular/forms/signals';
+import { Router, RouterLink } from '@angular/router';
+import { email, form,FormField,FormRoot, minLength, required, validateTree } from '@angular/forms/signals';
+import { firstValueFrom } from 'rxjs';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatCardModule } from '@angular/material/card';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 @Component({
-  imports: [],
+  imports: [MatFormFieldModule,MatInputModule,MatButtonModule,MatIconModule,MatCardModule,MatProgressSpinnerModule,RouterLink,FormField,FormRoot],
   selector: 'app-register-page',
   styleUrl: './register-page.css',
   templateUrl: './register-page.html',
@@ -62,26 +69,23 @@ export class RegisterPage {
       });
 
       // Phone
-      required(schema.phone, { message: 'Phone number is required' });
       minLength(schema.phone, 10, {
         message: 'Phone number must be at least 10 digits',
       });
-
-      // Address
-      required(schema.address.division, {
-        message: 'Division is required',
-      });
-
-      required(schema.address.district, {
-        message: 'District is required',
-      });
-
-      required(schema.address.area, {
-        message: 'Area is required',
-      });
-
-      required(schema.address.postalCode, {
-        message: 'Postal code is required',
-      });
+    },
+    {
+      submission: {
+        action: async (formRef) => {
+          const data = formRef().value()
+          try {
+            const register$ = this.auth.register(data)
+            await firstValueFrom(register$)
+            void this.router.navigate(['/'])
+          } catch {
+            return {kind:"ServerError",message:"Registration Failed"}
+          }
+          return null;
+        }
+      }
     }
   );}

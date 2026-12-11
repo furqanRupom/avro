@@ -1,9 +1,9 @@
 export interface Address {
-  division: string;
-  district: string;
-  area: string;
-  street: string;
-  postalCode: string;
+  division?: string;
+  district?: string;
+  area?: string;
+  street?: string;
+  postalCode?: string;
 }
 
 export interface RegisterRequest {
