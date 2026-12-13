@@ -76,7 +76,7 @@ export class RegisterPage {
     {
       submission: {
         action: async (formRef) => {
-          const data = formRef().value()
+          const {confirmPassword,...data} = formRef().value()
           try {
             const register$ = this.auth.register(data)
             await firstValueFrom(register$)

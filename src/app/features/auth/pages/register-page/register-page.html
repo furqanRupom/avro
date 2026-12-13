@@ -1,3 +1,167 @@
-<main>
+<main class="flex min-h-dvh items-center justify-center bg-(--mat-sys-surface) px-4 py-10">
+  <div class="w-full max-w-md">
 
+    <!-- Logo -->
+    <a
+      routerLink="/"
+      class="mb-8 block text-3xl font-bold text-(--mat-sys-primary)"
+    >
+      Avro<span class="text-(--mat-sys-on-surface)">.</span>
+    </a>
+
+    <!-- Heading -->
+    <div class="mb-8">
+      <h1 class="text-3xl font-bold text-(--mat-sys-on-surface)">
+        Create an account
+      </h1>
+      <p class="mt-2 text-(--mat-sys-on-surface-variant)">
+        Join Avro Shop and start shopping.
+      </p>
+    </div>
+
+    <!-- Register Form -->
+    <form [formRoot]="registerForm" class="flex flex-col gap-4">
+
+      <!-- Form Error -->
+      @if (registerForm().errors().length) {
+        <div
+          role="alert"
+          class="rounded-lg bg-(--mat-sys-error-container) p-3 text-sm text-(--mat-sys-on-error-container)"
+        >
+          {{ registerForm().errors()[0].message }}
+        </div>
+      }
+
+      <!-- Name -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Full name</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="John Doe"
+          autocomplete="name"
+          [formField]="registerForm.name"
+        />
+        @if (registerForm.name().touched() && registerForm.name().errors().length) {
+          <mat-error>{{ registerForm.name().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Email address</mat-label>
+        <input
+          matInput
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          [formField]="registerForm.email"
+        />
+        @if (registerForm.email().touched() && registerForm.email().errors().length) {
+          <mat-error>{{ registerForm.email().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Enter your password"
+          autocomplete="new-password"
+          [formField]="registerForm.password"
+        />
+        @if (registerForm.password().touched() && registerForm.password().errors().length) {
+          <mat-error>{{ registerForm.password().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Confirm Password -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Confirm password</mat-label>
+        <input
+          matInput
+          type="password"
+          placeholder="Confirm your password"
+          autocomplete="new-password"
+          [formField]="registerForm.confirmPassword"
+        />
+        @if (registerForm.confirmPassword().touched() && registerForm.confirmPassword().errors().length) {
+          <mat-error>{{ registerForm.confirmPassword().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Phone -->
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Phone number (optional)</mat-label>
+        <input
+          matInput
+          type="tel"
+          placeholder="01XXXXXXXXX"
+          autocomplete="tel"
+          [formField]="registerForm.phone"
+        />
+        @if (registerForm.phone().touched() && registerForm.phone().errors().length) {
+          <mat-error>{{ registerForm.phone().errors()[0].message }}</mat-error>
+        }
+      </mat-form-field>
+
+      <!-- Address -->
+      <h2 class="mt-2 text-lg font-semibold text-(--mat-sys-on-surface)">
+        Address <span class="text-sm font-normal text-(--mat-sys-on-surface-variant)">(Optional)</span>
+      </h2>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Division</mat-label>
+        <input matInput placeholder="Chattogram" [formField]="registerForm.address.division" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>District</mat-label>
+        <input matInput placeholder="Feni" [formField]="registerForm.address.district" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Area</mat-label>
+        <input matInput placeholder="Your area" [formField]="registerForm.address.area" />
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="w-full">
+        <mat-label>Postal code</mat-label>
+        <input matInput placeholder="3900" [formField]="registerForm.address.postalCode" />
+      </mat-form-field>
+
+      <!-- Submit -->
+      <button
+        mat-flat-button
+        type="submit"
+        class="h-12! w-full text-base!"
+        [disabled]="registerForm().submitting()"
+      >
+        @if (registerForm().submitting()) {
+          <mat-spinner
+            matButtonIcon
+            diameter="20"
+            class="[--mat-progress-spinner-active-indicator-color:currentColor]"
+          />
+        } @else {
+          Create account
+        }
+      </button>
+
+    </form>
+
+    <!-- Footer -->
+    <p class="mt-6 text-center text-sm text-(--mat-sys-on-surface-variant)">
+      Already have an account?
+      <a
+        routerLink="/auth/login"
+        class="font-semibold text-(--mat-sys-primary) hover:underline"
+      >
+        Sign in
+      </a>
+    </p>
+
+  </div>
 </main>
